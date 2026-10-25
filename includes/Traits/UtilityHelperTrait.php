@@ -13,6 +13,7 @@
 
 	defined( 'ABSPATH' ) || die( 'Keep Silent' );
 
+	use StorePress\AdminUtils\Traits\HelperMethodsTrait;
 	use StorePress\AdminUtils\Traits\PluginCommonTrait;
 	use StorePress\MarqueeBlock\Containers\Container;
 	use function StorePress\MarqueeBlock\get_container;
@@ -33,6 +34,7 @@
 trait UtilityHelperTrait {
 
 	use PluginCommonTrait;
+	use HelperMethodsTrait;
 
 	// =====================================================================
 	// Plugin Identity Methods

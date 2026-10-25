@@ -9,9 +9,8 @@ const { dirname, join } = require( 'path' );
 const { stdout } = require( 'process' );
 const fs = require( 'fs-extra' );
 /**
- * Internal dependencies
+ * WordPress dependencies
  */
-
 const {
 	hasPackageProp,
 	getPackageProp,
@@ -52,6 +51,7 @@ if ( hasPackageProp( 'files' ) ) {
 			'templates/**',
 			`${ packageName }.php`,
 			'uninstall.php',
+			'block.json',
 			'changelog.*',
 			'license.*',
 			'readme.*',

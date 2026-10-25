@@ -10,8 +10,8 @@ const spawn = require('cross-spawn')
  * Internal dependencies
  */
 const {
-		  getArgFromCLI,
-	  } = require('@wordpress/scripts/utils')
+	getArgFromCLI,
+} = require('@wordpress/scripts/utils')
 
 /**
  * Constants
@@ -23,7 +23,9 @@ function readJSONFile (fileName) {
 }
 
 const EXACT_VERSION_PACKAGES = {
-	'prettier':'npm:wp-prettier@3.0.3',
+	'eslint-formatter-pretty':'^7.1',
+	'eslint-plugin-prettier':'^5.5',
+	'prettier':'npm:wp-prettier@^3.9',
 }
 
 function getAllPackages ({ dependencies = {}, devDependencies = {} }) {
@@ -37,7 +39,7 @@ function getPackageVersionDiff (initialPackageJSON, finalPackageJSON) {
 				finalPackageJSON[keyPackageJSON] || {},
 			).reduce((_result, dependency) => {
 				const initial =
-						  initialPackageJSON[keyPackageJSON][dependency]
+					initialPackageJSON[keyPackageJSON][dependency]
 				const final = finalPackageJSON[keyPackageJSON][dependency]
 				if (initial !== final) {
 					_result.push({ dependency, initial, final })

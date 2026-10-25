@@ -1,5 +1,14 @@
 *** Marquee Block ***
 
+2026-10-25 - version 2.2.0
+
+* Add - Pause animation on keyboard focus
+* Add - Accessible labels for orientation and animation direction options
+* Fix - Duplicate ID attributes in mirrored marquee content
+* Fix - Keyboard focus on hidden mirrored links and buttons
+* Update - Minimum WordPress version to 6.8
+* Update - Internal Packages
+
 2026-08-24 - version 2.1.0
 
 * Add - WordPress 7.1+ compatibility

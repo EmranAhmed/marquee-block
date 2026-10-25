@@ -23,14 +23,6 @@
 class Plugin {
 
 	/**
-	 * Absolute path to the main plugin file.
-	 *
-	 * @since 1.0.0
-	 * @var   string
-	 */
-	protected string $plugin_file;
-
-	/**
 	 * Returns the singleton Plugin instance, creating it on first call.
 	 *
 	 * @return self

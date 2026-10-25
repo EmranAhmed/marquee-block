@@ -1,6 +1,7 @@
 .wp-block-storepress-marquee {
-
-	&:not(.has-child-selected) > .wp-block-storepress-marquee__item > *:not(.wp-block-group) {
+	&:not(.has-child-selected)
+		> .wp-block-storepress-marquee__item
+		> *:not(.wp-block-group) {
 		white-space: var(--white-space) !important;
 	}
 
@@ -30,12 +31,20 @@
 			}
 
 			&::before {
-				background: linear-gradient(270deg, transparent 0%, var(--overlay-color) 100%);
+				background: linear-gradient(
+					270deg,
+					transparent 0%,
+					var(--overlay-color) 100%
+				);
 				margin-inline: 0 auto;
 			}
 
 			&::after {
-				background: linear-gradient(90deg, transparent 0%, var(--overlay-color) 100%);
+				background: linear-gradient(
+					90deg,
+					transparent 0%,
+					var(--overlay-color) 100%
+				);
 				margin-inline: auto 0;
 			}
 		}
@@ -48,12 +57,20 @@
 			}
 
 			&::before {
-				background: linear-gradient(0deg, transparent 0%, var(--overlay-color) 100%);
+				background: linear-gradient(
+					0deg,
+					transparent 0%,
+					var(--overlay-color) 100%
+				);
 				margin-block: 0 auto;
 			}
 
 			&::after {
-				background: linear-gradient(180deg, transparent 0%, var(--overlay-color) 100%);
+				background: linear-gradient(
+					180deg,
+					transparent 0%,
+					var(--overlay-color) 100%
+				);
 				margin-block: auto 0;
 			}
 		}

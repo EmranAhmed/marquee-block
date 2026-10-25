@@ -93,6 +93,7 @@ function getChangelogFile() {
 
 function getWebPackAlias() {
 	return {
+		'@': fromProjectRoot( getProjectSourcePath() ), // Add "@/*": [ "src/*" ] in jsconfig.json, use "import x from "@/utils""
 		//'@storepress/icons': getFile('packages/icons'),
 		//'@storepress/utils': getFile('packages/utils'),
 		//'@storepress/components': getFile('packages/components'),

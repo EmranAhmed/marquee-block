@@ -25,7 +25,6 @@ use StorePress\MarqueeBlock\Traits\UtilityHelperTrait;
 class Blocks {
 
 	use SingletonTrait;
-	use HelperMethodsTrait;
 	use UtilityHelperTrait;
 
 	/**
@@ -107,9 +106,9 @@ class Blocks {
 		/**
 		 * Asset File data.
 		 *
-		 * @var array{dependencies: list<string>, version: string} $asset
+		 * @var array{dependencies: list<non-empty-string>, version: string} $asset
 		 */
-		$asset = include $asset_file;
+		$asset = $this->get_script_asset( $asset_file );
 
 		wp_enqueue_script( 'marquee-block-editor-scripts', $url, $asset['dependencies'], $asset['version'], array( 'strategy' => 'defer' ) );
 
@@ -129,32 +128,6 @@ class Blocks {
 	 *
 	 * @see   Plugin::build_path()       Returns the build directory path.
 	 * @see   register_block_type()      WordPress function to register blocks.
-	 *
-	 * @example
-	 * // Blocks are automatically registered via init hook
-	 * // Build directory structure expected:
-	 * // build/
-	 * //   popup/block.json
-	 * //   slider/block.json
-	 * //   pointer/block.json
-	 *
-	 * @example
-	 * // Each block.json defines block metadata:
-	 * // {
-	 * //   "apiVersion": 3,
-	 * //   "name": "storepress/hotspot-popup",
-	 * //   "title": "Image Hotspot Popup",
-	 * //   "category": "storepress"
-	 * // }
-	 *
-	 * @example
-	 * // Registered blocks can be used in templates:
-	 * // <!-- wp:storepress/hotspot-popup -->...<!-- /wp:storepress/hotspot-popup -->
-	 *
-	 * @example
-	 * // Check if blocks are registered:
-	 * // $registry = WP_Block_Type_Registry::get_instance();
-	 * // $is_registered = $registry->is_registered( 'storepress/hotspot-popup' );
 	 */
 	public function register_blocks(): void {
 		if ( ! file_exists( $this->build_path() ) ) {
@@ -173,58 +146,5 @@ class Blocks {
 			$block_type = dirname( $filename );
 			register_block_type( $block_type );
 		}
-	}
-
-	/**
-	 * Returns an array of allowed HTML tags and attributes for a given context.
-	 *
-	 * @param array<string, mixed> $args extra argument.
-	 *
-	 * @return array<string, mixed>
-	 * @since 1.0.0
-	 */
-	public function get_kses_allowed_html( array $args = array() ): array {
-
-		/**
-		 * Allowed HTML tags and attributes for the 'post' context.
-		 *
-		 * @var array<string, mixed> $defaults
-		 */
-		$defaults = wp_kses_allowed_html( 'post' );
-
-		$tags = array(
-			'svg'   => array(
-				'class',
-				'aria-hidden',
-				'aria-labelledby',
-				'role',
-				'xmlns',
-				'width',
-				'height',
-				'viewbox',
-				'height',
-			),
-			'g'     => array( 'fill' ),
-			'title' => array( 'title' ),
-			'path'  => array( 'd', 'fill' ),
-		);
-
-		/**
-		 * Allowed attributes keyed by tag name.
-		 *
-		 * @var array<string, array<string, true>> $allowed_args
-		 */
-
-		$allowed_args = array_reduce(
-			array_keys( $tags ),
-			static function ( array $carry, string $tag ) use ( $tags ) {
-				$carry[ $tag ] = array_fill_keys( $tags[ $tag ], true );
-
-				return $carry;
-			},
-			array()
-		);
-
-		return array_merge( $defaults, $allowed_args, $args );
 	}
 }

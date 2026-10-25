@@ -4,6 +4,8 @@ parameters:
 	editorUrl: 'phpstorm://open?file=%%file%%&line=%%line%%'
 	editorUrlTitle: '%%relFile%%:%%line%%'
 
+	tmpDir: .phpstan-cache
+
 	# Rules
 	inferPrivatePropertyTypeFromConstructor: true
 	treatPhpDocTypesAsCertain: false

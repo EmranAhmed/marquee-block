@@ -20,7 +20,6 @@
 	use StorePress\AdminUtils\Abstracts\AbstractServiceProvider;
 	use StorePress\AdminUtils\Traits\SingletonTrait;
 	use StorePress\MarqueeBlock\Integrations\DeactivationFeedback;
-	use StorePress\MarqueeBlock\Interfaces\ServiceProviderInterface;
 	use StorePress\MarqueeBlock\Traits\UtilityHelperTrait;
 
 	/**
@@ -33,7 +32,7 @@
 	 *
 	 * @name DeactivationServiceProvider
 	 */
-class DeactivationServiceProvider extends AbstractServiceProvider implements ServiceProviderInterface {
+class DeactivationServiceProvider extends AbstractServiceProvider {
 
 	use SingletonTrait;
 	use UtilityHelperTrait;

@@ -13,6 +13,7 @@ import {
 	PanelBody,
 	__experimentalToggleGroupControl as ToggleGroupControl,
 	__experimentalToggleGroupControlOption as ToggleGroupControlOption,
+	__experimentalToggleGroupControlOptionIcon as ToggleGroupControlOptionIcon,
 } from '@wordpress/components';
 import {
 	Icon,
@@ -46,6 +47,14 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		whiteSpace,
 	} = attributes;
 
+	/**
+	 * Create an `onChange` handler that saves the new value to one attribute.
+	 *
+	 * @param {string} key Attribute name.
+	 * @return {(value: string|number|boolean|Object) => void} Handler that stores the value it receives.
+	 */
+	const set = ( key ) => ( value ) => setAttributes( { [ key ]: value } );
+
 	const blockProps = useBlockProps( {
 		className: clsx( {
 			'has-overlay-color': overlayColor,
@@ -78,34 +87,6 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 		}
 	);
 
-	const setOverlayColor = ( newValue ) => {
-		setAttributes( { overlayColor: newValue } );
-	};
-
-	const setOrientation = ( newValue ) => {
-		setAttributes( { orientation: newValue } );
-	};
-
-	const setAnimationDirection = ( newValue ) => {
-		setAttributes( { animationDirection: newValue } );
-	};
-
-	const setHoverAnimationState = ( newValue ) => {
-		setAttributes( { hoverAnimationState: newValue } );
-	};
-
-	const setAnimationSpeed = ( newValue ) => {
-		setAttributes( { animationSpeed: newValue } );
-	};
-
-	const setWhiteSpace = ( newValue ) => {
-		setAttributes( { whiteSpace: newValue } );
-	};
-
-	const setGap = ( newValue ) => {
-		setAttributes( { gap: newValue } );
-	};
-
 	return (
 		<>
 			<InspectorControls>
@@ -113,12 +94,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<ToggleGroupControl
 						label={ __( 'Orientation', 'marquee-block' ) }
 						value={ orientation }
-						onChange={ setOrientation }
+						onChange={ set( 'orientation' ) }
 						isBlock
 					>
-						<ToggleGroupControlOption
+						<ToggleGroupControlOptionIcon
 							value="x"
-							label={
+							icon={
 								<Icon
 									icon={
 										<svg>
@@ -130,10 +111,12 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									}
 								/>
 							}
+							label={ __( 'Horizontal', 'marquee-block' ) }
 						/>
-						<ToggleGroupControlOption
+
+						<ToggleGroupControlOptionIcon
 							value="y"
-							label={
+							icon={
 								<Icon
 									icon={
 										<svg>
@@ -145,47 +128,35 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 									}
 								/>
 							}
+							label={ __( 'Vertical', 'marquee-block' ) }
 						/>
 					</ToggleGroupControl>
 
 					<ToggleGroupControl
 						label={ __( 'Animation Direction', 'marquee-block' ) }
 						value={ animationDirection }
-						onChange={ setAnimationDirection }
+						onChange={ set( 'animationDirection' ) }
 						isBlock
 					>
-						<ToggleGroupControlOption
+						<ToggleGroupControlOptionIcon
 							value="normal"
-							label={
-								<Icon
-									icon={
-										orientation === 'x'
-											? arrowLeft
-											: arrowUp
-									}
-									size="30"
-								/>
-							}
+							icon={ orientation === 'x' ? arrowLeft : arrowUp }
+							label={ __( 'Normal', 'marquee-block' ) }
 						/>
-						<ToggleGroupControlOption
+
+						<ToggleGroupControlOptionIcon
 							value="reverse"
-							label={
-								<Icon
-									icon={
-										orientation === 'x'
-											? arrowRight
-											: arrowDown
-									}
-									size="30"
-								/>
+							icon={
+								orientation === 'x' ? arrowRight : arrowDown
 							}
+							label={ __( 'Reverse', 'marquee-block' ) }
 						/>
 					</ToggleGroupControl>
 
 					<ToggleGroupControl
 						label={ __( 'On Hover Animation', 'marquee-block' ) }
 						value={ hoverAnimationState }
-						onChange={ setHoverAnimationState }
+						onChange={ set( 'hoverAnimationState' ) }
 						isBlock
 					>
 						<ToggleGroupControlOption
@@ -200,7 +171,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 					<UnitRangeControl
 						label={ __( 'Animation Speed', 'marquee-block' ) }
-						onChange={ setAnimationSpeed }
+						onChange={ set( 'animationSpeed' ) }
 						value={ animationSpeed }
 						allowedUnits={ [ 's', 'ms' ] }
 					/>
@@ -209,7 +180,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 					<ToggleGroupControl
 						label={ __( 'White Space', 'marquee-block' ) }
 						value={ whiteSpace }
-						onChange={ setWhiteSpace }
+						onChange={ set( 'whiteSpace' ) }
 						isBlock
 					>
 						<ToggleGroupControlOption
@@ -224,7 +195,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 
 					<UnitRangeControl
 						label={ __( 'Content Gap', 'marquee-block' ) }
-						onChange={ setGap }
+						onChange={ set( 'gap' ) }
 						value={ gap }
 						allowedUnits={ [ '%', 'px', 'em', 'rem' ] }
 					/>
@@ -238,7 +209,7 @@ export default function Edit( { attributes, setAttributes, clientId } ) {
 						{
 							label: __( 'Overlay color', 'marquee-block' ),
 							colorValue: overlayColor,
-							onColorChange: setOverlayColor,
+							onColorChange: set( 'overlayColor' ),
 						},
 					] }
 					{ ...colorGradientSettings }

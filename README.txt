@@ -1,10 +1,10 @@
 === Marquee Block ===
 Contributors: EmranAhmed, getwooplugins, storepress
-Tags: block, marquee, scroller, image, fse
-Requires at least: 6.4
+Tags: marquee, ticker, scrolling text, carousel, animation
+Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 2.2.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,6 +37,15 @@ Manual installation method requires downloading the “Marquee Block” plugin a
 == Screenshots ==
 
 == Changelog ==
+
+= 2.2.0 - 25-10-2026 =
+
+* Add - Pause animation on keyboard focus
+* Add - Accessible labels for orientation and animation direction options
+* Fix - Duplicate ID attributes in mirrored marquee content
+* Fix - Keyboard focus on hidden mirrored links and buttons
+* Update - Minimum WordPress version to 6.8
+* Update - Internal Packages
 
 = 2.1.0 - 24-08-2026 =
 
