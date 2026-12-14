@@ -31,6 +31,7 @@
 	 * service and handles its initialization during the boot phase.
 	 *
 	 * @name BlocksServiceProvider
+	 * @phpstan-consistent-constructor
 	 */
 class BlocksServiceProvider extends AbstractServiceProvider {
 

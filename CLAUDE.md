@@ -3,5 +3,5 @@
 Marquee Block is a WordPress plugin.
 
 - **Namespace:** `StorePress\MarqueeBlock`
-- **Minimum Requirements:** PHP 7.4, WordPress 6.4
+- **Minimum Requirements:** PHP 7.4, WordPress 6.9
 - **Plugin Entry File:** `marquee-block.php`

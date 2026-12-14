@@ -31,6 +31,7 @@
 	 * service and handles its initialization during the boot phase.
 	 *
 	 * @name DeactivationServiceProvider
+	 * @phpstan-consistent-constructor
 	 */
 class DeactivationServiceProvider extends AbstractServiceProvider {
 

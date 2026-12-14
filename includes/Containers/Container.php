@@ -16,20 +16,13 @@
 	use StorePress\AdminUtils\ServiceContainers\ServiceContainer;
 	use StorePress\AdminUtils\Traits\SingletonTrait;
 
-/**
- * Plugin service container.
- *
- * Singleton DI container for the Variation Duplicator plugin.
- *
- * @name    Container
- * @phpstan-use SingletonTrait<Container>
- *
- * @example
- * $container = Container::instance();
- * $service   = $container->get( 'my_service' );
- *
- * @since 2.0.0
- */
+	/**
+	 * Plugin service container.
+	 *
+	 * @name Container
+	 *
+	 * @phpstan-consistent-constructor
+	 */
 class Container extends ServiceContainer {
 	use SingletonTrait;
 }

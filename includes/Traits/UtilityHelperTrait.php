@@ -9,6 +9,8 @@
 	 * @version    1.0.0
 	 */
 
+declare( strict_types=1 );
+
 	namespace StorePress\MarqueeBlock\Traits;
 
 	defined( 'ABSPATH' ) || die( 'Keep Silent' );

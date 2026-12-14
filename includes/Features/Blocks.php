@@ -20,7 +20,7 @@ use StorePress\MarqueeBlock\Traits\UtilityHelperTrait;
 /**
  *  Blocks Class.
  *
- * @since 1.0.0
+ * @phpstan-consistent-constructor
  */
 class Blocks {
 

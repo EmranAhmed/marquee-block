@@ -1,37 +1,39 @@
 <?php
-	/**
-	 * Plugin Deactivation Feedback Integration File.
-	 *
-	 * Handles the deactivation feedback dialog for the plugin.
-	 *
-	 * @package    StorePress/MarqueeBlock
-	 * @since      1.0.0
-	 * @version    1.0.0
-	 */
+/**
+ * Plugin Deactivation Feedback Integration File.
+ *
+ * Handles the deactivation feedback dialog for the plugin.
+ *
+ * @package    StorePress/MarqueeBlock
+ * @since      1.0.0
+ * @version    1.0.0
+ */
 
-	namespace StorePress\MarqueeBlock\Integrations;
+declare( strict_types=1 );
 
-	defined( 'ABSPATH' ) || die( 'Keep Silent' );
+namespace StorePress\MarqueeBlock\Integrations;
 
-	use StorePress\AdminUtils\Abstracts\AbstractDeactivationFeedback;
-	use StorePress\AdminUtils\Traits\SingletonTrait;
-	use StorePress\MarqueeBlock\Traits\UtilityHelperTrait;
+defined( 'ABSPATH' ) || die( 'Keep Silent' );
 
-	/**
-	 * Deactivation feedback dialog integration.
-	 *
-	 * Extends the base AbstractDeactivationFeedback with plugin-specific titles,
-	 * API endpoint, settings data, and selectable deactivation reasons.
-	 *
-	 * @name    DeactivationFeedback
-	 * @package StorePress/Variation_Duplicator_For_WooCommerce
-	 * @since   1.0.0
-	 *
-	 * @phpstan-use SingletonTrait<DeactivationFeedback>
-	 *
-	 * @example $feedback = DeactivationFeedback::get_instance();
-	 * @example $title    = DeactivationFeedback::get_instance()->title();
-	 */
+use StorePress\AdminUtils\Abstracts\AbstractDeactivationFeedback;
+use StorePress\AdminUtils\Traits\SingletonTrait;
+use StorePress\MarqueeBlock\Traits\UtilityHelperTrait;
+
+/**
+ * Deactivation feedback dialog integration.
+ *
+ * Extends the base AbstractDeactivationFeedback with plugin-specific titles,
+ * API endpoint, settings data, and selectable deactivation reasons.
+ *
+ * @name    DeactivationFeedback
+ * @package StorePress/Variation_Duplicator_For_WooCommerce
+ * @since   1.0.0
+ *
+ * @phpstan-consistent-constructor
+ *
+ * @example $feedback = DeactivationFeedback::get_instance();
+ * @example $title    = DeactivationFeedback::get_instance()->title();
+ */
 class DeactivationFeedback extends AbstractDeactivationFeedback {
 
 	use SingletonTrait;
@@ -51,7 +53,9 @@ class DeactivationFeedback extends AbstractDeactivationFeedback {
 	 */
 	public function title(): string {
 		$name = $this->get_plugin_name();
+
 		/* translators: %s: Plugin Name. */
+
 		return sprintf( esc_html__( 'QUICK FEEDBACK for %s', 'marquee-block' ), $name );
 	}
 
@@ -164,12 +168,15 @@ class DeactivationFeedback extends AbstractDeactivationFeedback {
 			),
 
 			'broke_site_layout'             => array(
-				/* translators: %s: 'broke my layout' wrapped in <strong>. */ 'title' => sprintf( esc_html__( 'The plugin %s or some functionality.', 'marquee-block' ), '<strong>' . esc_html__( 'broke my layout', 'marquee-block' ) . '</strong>' ),
-				/* translators: %s: Support ticket link HTML. */ 'message'            => sprintf( esc_html__( 'Sorry to hear the plugin is causing layout issues on your site! Could you please open a %s with details and a screenshot of the issue? We\'d be happy to look into it and get it fixed for you as soon as possible.', 'marquee-block' ), $support_ticket ),
+				/* translators: %s: 'broke my layout' wrapped in <strong>. */
+				'title'   => sprintf( esc_html__( 'The plugin %s or some functionality.', 'marquee-block' ), '<strong>' . esc_html__( 'broke my layout', 'marquee-block' ) . '</strong>' ),
+				/* translators: %s: Support ticket link HTML. */
+				'message' => sprintf( esc_html__( 'Sorry to hear the plugin is causing layout issues on your site! Could you please open a %s with details and a screenshot of the issue? We\'d be happy to look into it and get it fixed for you as soon as possible.', 'marquee-block' ), $support_ticket ),
 			),
 
 			'plugin_setup_help'             => array(
-				/* translators: %s: 'setup this plugin.' wrapped in <strong>. */ 'title' => sprintf( esc_html__( 'I need someone to %s', 'marquee-block' ), '<strong>' . esc_html__( 'setup this plugin.', 'marquee-block' ) . '</strong>' ),
+				/* translators: %s: 'setup this plugin.' wrapped in <strong>. */
+				'title'   => sprintf( esc_html__( 'I need someone to %s', 'marquee-block' ), '<strong>' . esc_html__( 'setup this plugin.', 'marquee-block' ) . '</strong>' ),
 				'input'   => array(
 					'placeholder' => esc_html__( 'Your email address.', 'marquee-block' ),
 					'value'       => sanitize_email( $current_user->user_email ),
@@ -178,8 +185,10 @@ class DeactivationFeedback extends AbstractDeactivationFeedback {
 			),
 
 			'plugin_config_too_complicated' => array(
-				/* translators: %s: 'too complicated to configure.' wrapped in <strong>. */ 'title' => sprintf( esc_html__( 'The plugin is %s', 'marquee-block' ), '<strong>' . esc_html__( 'too complicated to configure.', 'marquee-block' ) . '</strong>' ),
-				/* translators: %s: Documentation link HTML. */ 'message'                           => sprintf( esc_html__( 'Sorry to hear the configuration feels overwhelming! We\'ve put together a step-by-step %1$s guide that covers everything in plain language — please give it a read first, and if anything is still unclear, just open a %2$s and we\'ll be glad to walk you through it personally.', 'marquee-block' ), $documentation, $support_ticket ),
+				/* translators: %s: 'too complicated to configure.' wrapped in <strong>. */
+				'title'   => sprintf( esc_html__( 'The plugin is %s', 'marquee-block' ), '<strong>' . esc_html__( 'too complicated to configure.', 'marquee-block' ) . '</strong>' ),
+				/* translators: %s: Documentation link HTML. */
+				'message' => sprintf( esc_html__( 'Sorry to hear the configuration feels overwhelming! We\'ve put together a step-by-step %1$s guide that covers everything in plain language — please give it a read first, and if anything is still unclear, just open a %2$s and we\'ll be glad to walk you through it personally.', 'marquee-block' ), $documentation, $support_ticket ),
 			),
 
 			'need_specific_feature'         => array(

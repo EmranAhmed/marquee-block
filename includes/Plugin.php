@@ -1,43 +1,29 @@
 <?php
-	/**
-	 * Main Plugin Class File.
-	 *
-	 * @package    StorePress/MarqueeBlock
-	 * @since      1.0.0
-	 * @version    1.0.0
-	 */
+/**
+ * Main Plugin Class File.
+ *
+ * @package    StorePress/MarqueeBlock
+ * @since      1.0.0
+ * @version    1.0.0
+ */
 
-	declare( strict_types=1 );
+declare( strict_types=1 );
 
-	namespace StorePress\MarqueeBlock;
+namespace StorePress\MarqueeBlock;
 
-	use StorePress\MarqueeBlock\ServiceProviders\BlocksServiceProvider;
-	use StorePress\MarqueeBlock\ServiceProviders\DeactivationServiceProvider;
-	use StorePress\MarqueeBlock\ServiceProviders\ServiceProviders;
+use StorePress\MarqueeBlock\Containers\Container;
+use StorePress\MarqueeBlock\ServiceProviders\BlocksServiceProvider;
+use StorePress\MarqueeBlock\ServiceProviders\DeactivationServiceProvider;
+use StorePress\MarqueeBlock\ServiceProviders\ServiceProviders;
 
-	defined( 'ABSPATH' ) || die( 'Keep Silent' );
+defined( 'ABSPATH' ) || die( 'Keep Silent' );
 
-	/**
-	 * Main Plugin Class.
-	 */
+/**
+ * Main Plugin Class.
+ *
+ * @phpstan-consistent-constructor
+ */
 class Plugin {
-
-	/**
-	 * Returns the singleton Plugin instance, creating it on first call.
-	 *
-	 * @return self
-	 * @since  1.0.0
-	 */
-	public static function instance(): self {
-		/**
-		 * Plugin Static instance.
-		 *
-		 * @var self|null $instance
-		 */
-		static $instance = null;
-
-		return $instance ??= new self();
-	}
 
 	/**
 	 * Initialize the plugin.
@@ -46,7 +32,6 @@ class Plugin {
 	 */
 	protected function __construct() {
 		$this->includes();
-		$this->hooks();
 		$this->init();
 
 		/**
@@ -78,14 +63,6 @@ class Plugin {
 	}
 
 	/**
-	 * Hooks.
-	 *
-	 * @return void
-	 * @since 1.0.0
-	 */
-	public function hooks(): void {}
-
-	/**
 	 * Boots all service providers.
 	 *
 	 * @return void
@@ -96,9 +73,38 @@ class Plugin {
 		$this->service_providers();
 	}
 
-	// =====================================================================
-	// Service Provider Registration Methods
-	// =====================================================================
+	/**
+	 * Instantiates and returns the ServiceProviders runner.
+	 *
+	 * @return  ServiceProviders
+	 * @since   1.0.0
+	 * @see     get_service_providers()
+	 * @example Plugin::instance()->service_providers();
+	 */
+	public function service_providers(): ServiceProviders {
+		return ServiceProviders::instance( $this->get_service_providers() );
+	}
+
+	/**
+	 * Returns the singleton Plugin instance, creating it on first call.
+	 *
+	 * @return self
+	 * @since  1.0.0
+	 */
+	public static function instance(): self {
+		/**
+		 * Static instances.
+		 *
+		 * @var array<string, static> $instances
+		 */
+		static $instances = array();
+
+		if ( ! isset( $instances[ static::class ] ) ) {
+			$instances[ static::class ] = new static();
+		}
+
+		return $instances[ static::class ];
+	}
 
 	/**
 	 * Returns all service provider class names to register and boot.
@@ -118,22 +124,33 @@ class Plugin {
 		 * Filters the list of service provider class names to register and boot.
 		 *
 		 * @param array<int, class-string> $service_providers Service provider class names.
-		 * @param Plugin                   $plugin            Plugin instance.
+		 * @param Plugin $plugin Plugin instance.
 		 *
 		 * @since 2.0.0
 		 */
 		return apply_filters( 'storepress_marquee_block_service_providers', $service_providers, $this );
 	}
 
+	// =====================================================================
+	// Service Provider Registration Methods
+	// =====================================================================
+
 	/**
-	 * Instantiates and returns the ServiceProviders runner.
+	 * Returns the absolute path to the plugin main file.
 	 *
-	 * @return  ServiceProviders
-	 * @since   1.0.0
-	 * @see     get_service_providers()
-	 * @example Plugin::instance()->service_providers();
+	 * @return string
+	 * @since 1.0.0
 	 */
-	public function service_providers(): ServiceProviders {
-		return ServiceProviders::instance( $this->get_service_providers() );
+	public function get_plugin_file(): string {
+		return get_plugin_file();
+	}
+
+	/**
+	 * Get container.
+	 *
+	 * @return Container
+	 */
+	public function get_container(): Container {
+		return get_container();
 	}
 }

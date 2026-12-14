@@ -8,8 +8,8 @@
 	 * Plugin Name:       Marquee Block
 	 * Plugin URI:        https://wordpress.org/plugins/marquee-block
 	 * Description:       Marquee block adds a touch of movement and interactivity to your site and help to capture attention and engage your site visitors in a unique way.
-	 * Version:           2.2.0
-	 * Requires at least: 6.8
+	 * Version:           2.3.0
+	 * Requires at least: 6.9
 	 * Requires PHP:      7.4
 	 * Author:            Emran Ahmed
 	 * Author URI:        https://storepress.com/
