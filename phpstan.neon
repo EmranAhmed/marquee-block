@@ -20,6 +20,7 @@ parameters:
 	paths:
 		- marquee-block.php
 		- includes/
+		- src/
 #	scanDirectories:
 #			- ../woocommerce
 #	ignoreErrors:

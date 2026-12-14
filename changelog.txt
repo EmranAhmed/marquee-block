@@ -1,5 +1,11 @@
 *** Marquee Block ***
 
+2026-12-14 - version 2.3.0
+
+* Add - WordPress 7.2 compatibility
+* Update - Minimum WordPress version to 6.9
+* Update - Internal Packages
+
 2026-10-25 - version 2.2.0
 
 * Add - Pause animation on keyboard focus

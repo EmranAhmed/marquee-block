@@ -2,6 +2,7 @@
 <ruleset name="Plugin">
 	<description>Rules for the Plugin</description>
 
+	<file>./src</file>
 	<file>./includes</file>
 	<file>./marquee-block.php</file>
 	<!-- Exclude paths -->
@@ -102,4 +103,7 @@
 			</property>
 		</properties>
 	</rule>
+
+	<!-- WordPress.org Plugin Check compatibility. -->
+	<rule ref="PluginCheck"/>
 </ruleset>

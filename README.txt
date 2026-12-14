@@ -1,7 +1,7 @@
 === Marquee Block ===
 Contributors: EmranAhmed, getwooplugins, storepress
 Tags: marquee, ticker, scrolling text, carousel, animation
-Requires at least: 6.8
+Requires at least: 6.9
 Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 2.3.0
@@ -37,6 +37,12 @@ Manual installation method requires downloading the “Marquee Block” plugin a
 == Screenshots ==
 
 == Changelog ==
+
+= 2.3.0 - 14-12-2026 =
+
+* Add - WordPress 7.2+ compatibility
+* Update - Minimum WordPress version to 6.9
+* Update - Internal Packages
 
 = 2.2.0 - 25-10-2026 =
 
